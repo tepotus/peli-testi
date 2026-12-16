@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://frvblmxv04nv"]
+
+[ext_resource type="PackedScene" uid="uid://c0qqxslta67ga" path="res://car.glb" id="1_n3rfm"]
+[ext_resource type="Script" uid="uid://k1axmgv767fr" path="res://car_controller.gd" id="2_vjje1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n3rfm"]
+size = Vector3(0.51815796, 0.43437958, 1.0127239)
+
+[node name="car" unique_id=2084654802 instance=ExtResource("1_n3rfm")]
+script = ExtResource("2_vjje1")
+
+[node name="Car" parent="." index="0" unique_id=1950158226]
+transform = Transform3D(-0.24868414, -3.627469e-09, -0.0011454113, -3.4549221e-09, 0.20626758, -6.292635e-07, 0.0006448424, -2.9382784e-07, -0.44172975, 0.42925334, 0.28298154, 0.15069911)
+
+[node name="Node3D" type="Node3D" parent="." index="1" unique_id=46228892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21361604, 0.14739525)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1384380334]
+transform = Transform3D(0.9999999, -0.0005051178, -0.0002461316, 0.000506109, 0.99999154, 0.0040609734, 0.00024407836, -0.004061099, 0.9999916, 0.42502838, 0.21829394, 0.13944772)
+shape = SubResource("BoxShape3D_n3rfm")
+
+[node name="Camera3D" type="Camera3D" parent="." index="3" unique_id=1429582661]
+transform = Transform3D(-0.9998888, 0.00027326637, 0.014915186, 6.410526e-05, 0.99990183, -0.014022052, -0.014917552, -0.014019538, -0.9997905, 0.43015504, 0.31473243, 0.57146907)
+fov = 76.15556

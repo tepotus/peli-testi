@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://be6jm4hrrwcu7"]
+
+[ext_resource type="Script" uid="uid://rd205266odyt" path="res://manager.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://frvblmxv04nv" path="res://carplayer.tscn" id="1_ig7tw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(1, 0.99802023, 0.15983838, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+size = Vector3(1, 1.0264893, 1.2137451)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0.4118337, 1, 0.15422696, 1)
+
+[node name="Main" type="Node3D" unique_id=2018481935]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1447792556]
+script = ExtResource("1_0xm2m")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1702126398]
+transform = Transform3D(0.8484781, 1.039228e-05, -0.5292305, -0.00018856936, 0.99999994, -0.00028268347, 0.52923036, 0.00033964732, 0.84847796, 3.4056153, -0.09822869, 6.2148066)
+use_collision = true
+size = Vector3(40, 0.2, 40)
+material = SubResource("StandardMaterial3D_1bvp3")
+
+[node name="car" parent="." unique_id=2084654802 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2814339, 0, -1.0188874)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=836525512]
+
+[node name="water" type="Area3D" parent="." unique_id=305435495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3206818, 2.2332392)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="water" unique_id=534375372]
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="water" unique_id=266356641]
+transform = Transform3D(0.8503666, 0.006237795, -0.5261537, -0.007667557, 0.9999704, -0.00053715147, 0.5261347, 0.004491085, 0.8503893, 2.286098, -1.2757374, 4.1787834)
+use_collision = true
+size = Vector3(80, 1, 80)
+material = SubResource("StandardMaterial3D_h2yge")
